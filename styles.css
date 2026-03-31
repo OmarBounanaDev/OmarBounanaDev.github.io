@@ -1,0 +1,524 @@
+:root {
+  --color-bg: #0d0f0e; /* deep basalt with a hint of jade */
+  --color-text: #e8e2d6; /* bone/parchment */
+  --color-accent-oxblood: #4a0e0e;
+  --color-accent-jade: #1a2421;
+  --color-border: var(--color-accent-oxblood);
+
+  --layout-max-width: 1120px;
+  --layout-gutter: 4rem;
+  --layout-vertical-padding: 5rem;
+
+  --border-width-structural: 2px;
+
+  --font-size-body: 1.1rem;
+  --font-size-body-large: 1.15rem;
+  --font-size-heading-xl: 2.6rem;
+  --font-size-heading-l: 1.35rem;
+  --line-height-body: 1.8;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: "Cormorant Garamond", system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", serif;
+  background-image: url("./textures/stone-dark.jpg");
+  background-size: cover;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+}
+
+.vault-home {
+  background-image: url("https://upload.wikimedia.org/wikipedia/commons/a/a0/Alma-Tadema_The_Education_of_the_Children_of_Clovis.jpg");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+}
+
+.vault-home .vault-header {
+  background: rgba(5, 7, 7, 0.7);
+}
+
+.vault-home .vault-panel {
+  background-color: rgba(5, 7, 7, 0.62);
+  backdrop-filter: blur(1.5px);
+}
+
+.vault-home .vault-panel--sidebar {
+  background-color: rgba(5, 7, 7, 0.56);
+}
+
+.vault-root {
+  min-height: 100vh;
+  color: var(--color-text);
+}
+
+.vault-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  background: rgba(5, 7, 7, 0.98);
+  border-bottom: var(--border-width-structural) solid var(--color-border);
+}
+
+.vault-header-inner {
+  max-width: var(--layout-max-width);
+  margin: 0 auto;
+  padding: 1.1rem var(--layout-gutter) 0.9rem;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.vault-title-lockup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.vault-title {
+  font-family: "Playfair Display", "Times New Roman", serif;
+  font-size: 0.95rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-weight: 900;
+}
+
+.vault-subtitle {
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+
+.vault-nav {
+  display: flex;
+  gap: 1.75rem;
+  align-items: center;
+}
+
+.vault-nav-link {
+  font-family: "Playfair Display", "Times New Roman", serif;
+  font-size: 0.8rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--color-text);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.vault-main {
+  max-width: var(--layout-max-width);
+  margin: 0 auto;
+  padding: calc(var(--layout-vertical-padding) + 3.8rem) var(--layout-gutter)
+    var(--layout-vertical-padding);
+}
+
+.vault-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 1.5fr);
+  gap: 2.75rem;
+  align-items: flex-start;
+}
+
+.vault-panel {
+  border: var(--border-width-structural) solid var(--color-border);
+  background-color: rgba(5, 7, 7, 0.98);
+  padding: 2.6rem 2.4rem 2.4rem;
+}
+
+.vault-panel--index {
+  display: flex;
+  flex-direction: column;
+  gap: 2.25rem;
+}
+
+.vault-panel--sidebar {
+  border-color: var(--color-accent-jade);
+  background-color: rgba(5, 7, 7, 0.98);
+  padding: 2.2rem 2rem 2rem;
+}
+
+.vault-panel-heading {
+  font-family: "Playfair Display", "Times New Roman", serif;
+  font-size: var(--font-size-heading-xl);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  margin: 0;
+  line-height: 1.1;
+}
+
+.vault-panel-kicker {
+  font-family: "Playfair Display", "Times New Roman", serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  margin-top: 0.7rem;
+  opacity: 0.8;
+}
+
+.vault-panel-lede {
+  margin-top: 1.6rem;
+  font-size: var(--font-size-body-large);
+  line-height: var(--line-height-body);
+  max-width: 42rem;
+}
+
+.vault-post-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  border-top: 1px solid rgba(232, 226, 214, 0.18);
+}
+
+.vault-post-list-item {
+  border-bottom: 1px solid rgba(232, 226, 214, 0.16);
+}
+
+.vault-post-link {
+  display: block;
+  padding: 1.25rem 0;
+  text-decoration: none;
+  color: inherit;
+}
+
+.vault-post-link:hover .vault-post-title,
+.vault-post-link:focus-visible .vault-post-title {
+  text-decoration: underline;
+}
+
+.vault-post-title {
+  font-family: "Playfair Display", "Times New Roman", serif;
+  font-size: 1.15rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin: 0 0 0.4rem;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.vault-post-meta {
+  font-size: 0.8rem;
+  opacity: 0.75;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.vault-post-excerpt {
+  margin-top: 0.4rem;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  opacity: 0.92;
+}
+
+/* Removed software-style pill buttons */
+
+.vault-sidebar-section + .vault-sidebar-section {
+  margin-top: 2rem;
+  padding-top: 1.6rem;
+  border-top: 1px solid rgba(232, 226, 214, 0.2);
+}
+
+.vault-sidebar-heading {
+  font-family: "Playfair Display", "Times New Roman", serif;
+  font-size: var(--font-size-heading-l);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  margin: 0 0 0.9rem;
+}
+
+.vault-sidebar-text {
+  font-size: 0.9rem;
+  line-height: 1.7;
+  opacity: 0.9;
+}
+
+.vault-sidebar-label {
+  font-family: "Playfair Display", "Times New Roman", serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
+.vault-sidebar-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem 1.5rem;
+  margin-top: 0.75rem;
+  font-size: 0.85rem;
+}
+
+.vault-sidebar-metric {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.vault-sidebar-metric-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  opacity: 0.7;
+}
+
+.vault-sidebar-metric-value {
+  font-size: 0.9rem;
+}
+
+.vault-sidebar-footnote {
+  margin-top: 1.4rem;
+  font-size: 0.75rem;
+  line-height: 1.6;
+  opacity: 0.7;
+}
+
+.vault-page-column {
+  max-width: 52rem;
+  margin: 0 auto;
+}
+
+.vault-page-frame {
+  border: var(--border-width-structural) solid var(--color-border);
+  background-color: rgba(5, 7, 7, 0.98);
+  padding: 3rem 3.25rem 3rem;
+}
+
+.vault-page-heading {
+  font-family: "Playfair Display", "Times New Roman", serif;
+  font-size: 1.5rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin: 0 0 0.75rem;
+}
+
+.vault-page-subheading {
+  font-size: 0.85rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  opacity: 0.8;
+  margin: 0 0 2rem;
+}
+
+.vault-page-body {
+  font-size: var(--font-size-body-large);
+  line-height: var(--line-height-body);
+}
+
+.vault-page-body p {
+  margin: 0 0 1.2rem;
+}
+
+.vault-page-body p:last-child {
+  margin-bottom: 0;
+}
+
+.vault-section-heading {
+  font-family: "Playfair Display", "Times New Roman", serif;
+  font-size: 1.45rem;
+  letter-spacing: 0.08em;
+  text-transform: none;
+  text-align: center;
+  margin: 2.1rem 0 0.85rem;
+  line-height: 1.25;
+}
+
+.vault-post-meta-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.78;
+  border-top: 1px solid rgba(232, 226, 214, 0.22);
+  padding-top: 1rem;
+  margin-top: 2.4rem;
+}
+
+.vault-tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.8rem;
+}
+
+.vault-tag {
+  border: 1px solid rgba(232, 226, 214, 0.5);
+  padding: 0.2rem 0.6rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.vault-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-bottom: 1.8rem;
+  font-family: "Playfair Display", "Times New Roman", serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--color-text);
+}
+
+.vault-back-link::before {
+  content: "←";
+  font-size: 0.9rem;
+}
+
+.vault-back-link:hover,
+.vault-back-link:focus-visible {
+  text-decoration: underline;
+}
+
+/* Hero sections for art-first layout */
+.vault-hero {
+  position: relative;
+  min-height: 80vh;
+  border-bottom: var(--border-width-structural) solid var(--color-border);
+  background-color: #050707;
+  overflow: hidden;
+  margin-top: 4.5rem; /* clear fixed header so hero art is fully visible */
+}
+
+.vault-hero-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.vault-hero-caption {
+  position: absolute;
+  left: 50%;
+  bottom: 1.75rem;
+  transform: translateX(-50%);
+  background-color: rgba(5, 7, 7, 0.92);
+  border: 1px solid var(--color-border);
+  padding: 0.5rem 0.9rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.vault-hero-caption em {
+  font-style: italic;
+}
+
+/* Art-first overlay layout for article pages */
+.vault-hero-art-wrap {
+  position: relative;
+  margin-top: 4.5rem; /* clear fixed header so hero art is fully visible */
+}
+
+.vault-hero-art-wrap .vault-hero {
+  margin-top: 0; /* handled by the wrapper above */
+  border-bottom: none;
+}
+
+.vault-main--overlay {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  top: 23%;
+  bottom: 5.5rem; /* reserve space so the artwork caption never overlaps the article */
+  width: min(100%, var(--layout-max-width));
+
+  /* Override base .vault-main padding/margins since this is absolutely positioned. */
+  margin: 0;
+  max-width: none;
+  padding: 0 var(--layout-gutter) 0;
+
+  overflow: auto;
+}
+
+.vault-main--overlay .vault-page-column {
+  margin-top: 0;
+}
+
+.vault-main--overlay .vault-back-link {
+  /* Reduced push-down so the frame sits higher over the hero. */
+  margin-bottom: 1.1rem;
+}
+
+.vault-main--overlay .vault-page-frame {
+  background-color: rgba(5, 7, 7, 0.68);
+  position: relative;
+  z-index: 2;
+}
+
+.vault-hero-art-wrap .vault-hero-caption {
+  z-index: 3; /* Keep the artwork label above the overlapping frame. */
+}
+
+@media (max-width: 960px) {
+  :root {
+    --layout-gutter: 1.75rem;
+  }
+
+  .vault-shell {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .vault-panel {
+    padding: 2.1rem 1.7rem 1.8rem;
+  }
+
+  .vault-page-frame {
+    padding: 2.2rem 2rem 2.4rem;
+  }
+}
+
+@media (max-width: 720px) {
+  :root {
+    --layout-gutter: 1.25rem;
+  }
+
+  .vault-header-inner {
+    padding-inline: var(--layout-gutter);
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  .vault-main {
+    padding-top: calc(var(--layout-vertical-padding) + 4.5rem);
+  }
+
+  .vault-main--overlay {
+    top: 26%;
+    bottom: 4.5rem;
+    padding: 0 var(--layout-gutter) 0;
+  }
+
+  .vault-post-link {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .vault-page-frame {
+    padding: 1.8rem 1.4rem 2.1rem;
+  }
+}
+
